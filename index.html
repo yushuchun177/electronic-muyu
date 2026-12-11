@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241a12">
+  <meta name="description" content="敲一下电子木鱼，积累全站共享的功德。">
+  <title>电子木鱼 · 功德积累</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1 class="title">电子木鱼</h1>
+      <p class="subtitle">敲一下 · 功德 +1</p>
+    </header>
+
+    <section class="count-wrap" aria-label="功德统计">
+      <p class="count-label">全 站 累 计 功 德</p>
+      <p class="num" id="total-merit" aria-live="polite">—</p>
+      <p class="today-count">今日功德 <span id="today-merit">—</span></p>
+    </section>
+
+    <button class="stage" id="stage" type="button" aria-label="敲一下木鱼" disabled>
+      <span class="halo" aria-hidden="true"></span>
+      <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="wood" cx="38%" cy="26%" r="80%">
+            <stop offset="0%" stop-color="#cf9259"/>
+            <stop offset="42%" stop-color="#9c6336"/>
+            <stop offset="100%" stop-color="#56311c"/>
+          </radialGradient>
+          <linearGradient id="mal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d5a56d"/>
+            <stop offset="100%" stop-color="#7c4a2a"/>
+          </linearGradient>
+          <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/>
+          </filter>
+        </defs>
+
+        <g class="fish" filter="url(#sh)">
+          <path d="M52 156 C46 104, 98 74, 160 74 C226 74, 274 108, 268 158 C262 206, 218 228, 160 228 C100 228, 58 204, 52 156 Z" fill="url(#wood)"/>
+          <path d="M68 130 C88 96, 140 82, 182 88 C150 96, 100 112, 76 146 Z" fill="#edb984" opacity="0.3"/>
+          <path d="M60 150 C110 136, 172 136, 258 152" stroke="#33200f" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.75"/>
+          <path d="M60 149 C110 135, 172 135, 258 151" stroke="#dba06a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+          <circle cx="102" cy="118" r="9.5" fill="#2b190e"/>
+          <circle cx="105" cy="115" r="3.2" fill="#f6e7cb" opacity="0.9"/>
+          <path d="M150 96 C190 92, 226 110, 242 142" stroke="#5a321b" stroke-width="2.5" fill="none" opacity="0.3" stroke-linecap="round"/>
+          <path d="M142 108 C176 106, 206 122, 220 148" stroke="#5a321b" stroke-width="2" fill="none" opacity="0.22" stroke-linecap="round"/>
+        </g>
+
+        <g class="mallet">
+          <rect x="236" y="18" width="17" height="112" rx="8.5" fill="url(#mal)" transform="rotate(30 244 74)"/>
+          <ellipse cx="216" cy="128" rx="30" ry="23" fill="url(#mal)" transform="rotate(30 216 128)"/>
+          <ellipse cx="208" cy="120" rx="11" ry="7" fill="#efc393" opacity="0.35" transform="rotate(30 208 120)"/>
+        </g>
+      </svg>
+    </button>
+
+    <div class="foot">
+      <span class="online"><span class="online-dot" aria-hidden="true"></span><span id="online-count">—</span> 人在线</span>
+      <span class="hint">点击木鱼或按空格敲击</span>
+    </div>
+    <p class="connection" id="connection-status" role="status">正在连接实时服务…</p>
+    <p class="notice" id="action-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
