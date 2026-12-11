@@ -1,4 +1,4 @@
 window.MUYU_CONFIG = {
-  supabaseUrl: "https://YOUR_PROJECT_ID.supabase.co",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_KEY"
+  supabaseUrl: "https://jseeocfjahuaxgwulbki.supabase.co",
+  supabaseAnonKey: "sb_publishable_Ose-Cag0NppxtGIalMH7Pw_BapJB80W"
 };
