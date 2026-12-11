@@ -175,9 +175,34 @@
     animateKnock(event);
   }
 
-  function init() {
+  function loadSupabaseClient() {
+    if (window.supabase) return Promise.resolve(window.supabase);
+
+    const sources = [
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+      "https://unpkg.com/@supabase/supabase-js@2"
+    ];
+
+    function loadSource(source) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = source;
+        script.onload = () => window.supabase
+          ? resolve(window.supabase)
+          : reject(new Error(`Supabase client did not initialize from ${source}`));
+        script.onerror = () => reject(new Error(`Failed to load ${source}`));
+        document.head.appendChild(script);
+      });
+    }
+
+    return sources.reduce(
+      (previous, source) => previous.catch(() => loadSource(source)),
+      Promise.reject(new Error("start"))
+    );
+  }
+
+  async function init() {
     if (
-      !window.supabase ||
       typeof config.supabaseUrl !== "string" ||
       typeof config.supabaseAnonKey !== "string" ||
       !config.supabaseUrl.includes(".supabase.co") ||
@@ -187,7 +212,16 @@
       return;
     }
 
-    supabase = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
+    let supabaseSdk;
+    try {
+      supabaseSdk = await loadSupabaseClient();
+    } catch (error) {
+      console.error("无法加载 Supabase 客户端：", error);
+      setConnection("实时服务脚本加载失败，请检查网络或浏览器拦截设置", true);
+      return;
+    }
+
+    supabase = supabaseSdk.createClient(config.supabaseUrl, config.supabaseAnonKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
     });
 
